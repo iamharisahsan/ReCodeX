@@ -1,0 +1,185 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ruby: var(--ruby);
+  --color-electric: var(--electric);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-deep-indigo: var(--deep-indigo);
+  --color-electric-purple: var(--electric-purple);
+  --color-muted-teal: var(--muted-teal);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Premium dark Google / Microsoft AI canvas */
+  --background: #0B0F17;
+  --foreground: oklch(0.96 0.005 260);
+  --surface: oklch(0.20 0.02 265);
+  --surface-2: oklch(0.24 0.022 265);
+  --card: oklch(0.20 0.02 265);
+  --card-foreground: oklch(0.96 0.005 260);
+  --popover: oklch(0.20 0.02 265);
+  --popover-foreground: oklch(0.96 0.005 260);
+  --primary: oklch(0.68 0.22 15);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.25 0.02 265);
+  --secondary-foreground: oklch(0.96 0.005 260);
+  --muted: oklch(0.24 0.02 265);
+  --muted-foreground: oklch(0.68 0.02 260);
+  --accent: oklch(0.28 0.03 275);
+  --accent-foreground: oklch(0.96 0.005 260);
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.28 0.02 265);
+  --input: oklch(0.25 0.02 265);
+  --ring: oklch(0.68 0.22 15);
+  --ruby: oklch(0.66 0.24 15);
+  --electric: oklch(0.72 0.20 285);
+  --deep-indigo: #4f46e5;
+  --electric-purple: #8b5cf6;
+  --muted-teal: #14b8a6;
+}
+
+.dark {
+  --background: oklch(0.16 0.02 265);
+  --foreground: oklch(0.96 0.005 260);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility glass-panel {
+  background-color: color-mix(in oklab, var(--surface) 58%, transparent);
+  backdrop-filter: blur(40px) saturate(135%);
+  border: 1px solid color-mix(in oklab, #fff 11%, transparent);
+  box-shadow: 0 12px 40px -20px color-mix(in oklab, #000 55%, transparent);
+}
+
+@utility glass-panel-dark {
+  background-color: color-mix(in oklab, var(--surface) 66%, transparent);
+  backdrop-filter: blur(32px) saturate(125%);
+  border: 1px solid color-mix(in oklab, #fff 8%, transparent);
+  box-shadow: 0 12px 40px -20px color-mix(in oklab, #000 55%, transparent);
+}
+
+@utility glass-input {
+  background-color: color-mix(in oklab, var(--surface-2) 55%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in oklab, #fff 10%, transparent);
+}
+
+@utility glow-ruby {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ruby) 40%, transparent),
+    0 10px 40px -10px color-mix(in oklab, var(--ruby) 55%, transparent),
+    0 0 60px -10px color-mix(in oklab, var(--electric) 30%, transparent);
+}
+
+@utility glow-purple {
+  box-shadow: 0 0 80px -20px color-mix(in oklab, var(--electric-purple) 50%, transparent);
+}
+
+@utility grad-primary {
+  background-image: linear-gradient(135deg, var(--ruby), var(--electric));
+}
+
+@utility text-grad {
+  background-image: linear-gradient(135deg, oklch(0.98 0 0), oklch(0.75 0.15 300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hairline {
+  background-image: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@utility shimmer {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--electric) 30%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ruby) 50%, transparent), 0 10px 40px -10px color-mix(in oklab, var(--ruby) 60%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--ruby) 0%, transparent), 0 14px 50px -8px color-mix(in oklab, var(--electric) 55%, transparent); }
+}
+@utility pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+@keyframes drift-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -18px) scale(1.03); }
+}
+@utility drift-slow {
+  animation: drift-slow 18s ease-in-out infinite;
+}
+
+@keyframes drift-slow-alt {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, 22px) scale(1.02); }
+}
+@utility drift-slow-alt {
+  animation: drift-slow-alt 22s ease-in-out infinite;
+}
+
+@keyframes drift-slow-reverse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, 14px) scale(1.04); }
+}
+@utility drift-slow-reverse {
+  animation: drift-slow-reverse 26s ease-in-out infinite;
+}
