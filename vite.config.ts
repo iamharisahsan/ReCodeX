@@ -12,4 +12,11 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // The shared lovable config defaults nitro's build target to "cloudflare-module".
+  // This app is deployed on Vercel, so the output needs to be built for Vercel's
+  // Node serverless functions instead, or Vercel receives a Cloudflare Worker bundle
+  // it doesn't know how to run.
+  nitro: {
+    preset: "vercel",
+  },
 });

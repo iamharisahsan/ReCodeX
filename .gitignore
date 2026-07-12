@@ -19,9 +19,11 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.tanstack
 
 # Editor directories and files
 .vscode/*
+.lovable
 !.vscode/extensions.json
 .idea
 .DS_Store

@@ -262,66 +262,28 @@ function CodePane({
 
 const modernizeCodeServerFn = createServerFn({ method: "POST" })
   .validator((d: { legacyCode: string; sourceLang: string; targetLang: string }) => d)
-  .handler(async ({ data }) => {
-    const { spawn } = await import("child_process");
+  .handler(async ({ data }): Promise<{ success: boolean; modern_code?: string; risk_report?: string; error?: string }> => {
+    // NOTE: this used to spawn `python modernize_cli.py` as a child process.
+    // That only works on machines with a Python interpreter installed (e.g. local dev).
+    // Serverless platforms like Vercel run this handler in a Node.js function with
+    // no Python runtime and no ability to spawn external interpreters, so every
+    // request failed with a generic 500 ("Modernization failed / An error occurred
+    // with your deployment"). modernizeCode() in src/lib/ai-engine.ts is a 1:1 port
+    // of ai_engine.py's logic (same prompts, same Fireworks fallback models) that
+    // calls the Fireworks API directly over fetch, so it works the same locally and
+    // on Vercel.
+    const { modernizeCode } = await import("@/lib/ai-engine");
 
-    return new Promise<{ success: boolean; modern_code?: string; risk_report?: string; error?: string }>(
-      (resolve) => {
-        // Spawn Python subprocess to run modernize_cli.py
-        const pyProcess = spawn("python", ["modernize_cli.py"], {
-          cwd: process.cwd(),
-        });
-
-        let stdout = "";
-        let stderr = "";
-
-        pyProcess.stdout.on("data", (chunk) => {
-          stdout += chunk.toString("utf-8");
-        });
-
-        pyProcess.stderr.on("data", (chunk) => {
-          stderr += chunk.toString("utf-8");
-        });
-
-        pyProcess.on("close", (code) => {
-          if (code !== 0) {
-            console.error("Python CLI process exited with code", code, "stderr:", stderr);
-            try {
-              const parsed = JSON.parse(stdout);
-              resolve({
-                success: false,
-                error: parsed.error || `Python process exited with code ${code}`,
-              });
-            } catch {
-              resolve({
-                success: false,
-                error: stderr || `Python process exited with code ${code}`,
-              });
-            }
-            return;
-          }
-
-          try {
-            const result = JSON.parse(stdout);
-            resolve(result);
-          } catch (e: any) {
-            console.error("Failed to parse Python stdout:", stdout, e);
-            resolve({
-              success: false,
-              error: `Invalid output from python modernization engine: ${e.message}`,
-            });
-          }
-        });
-
-        // Write input data as JSON to stdin
-        pyProcess.stdin.write(JSON.stringify({
-          legacy_code: data.legacyCode,
-          source_lang: data.sourceLang,
-          target_lang: data.targetLang,
-        }), "utf-8");
-        pyProcess.stdin.end();
-      }
-    );
+    try {
+      const result = await modernizeCode(data.legacyCode, data.sourceLang, data.targetLang);
+      return result;
+    } catch (e: any) {
+      console.error("Modernization failed:", e);
+      return {
+        success: false,
+        error: e?.message || "Unknown error during modernization",
+      };
+    }
   });
 
 function parseRiskReport(markdown: string) {
