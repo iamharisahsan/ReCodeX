@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useMemo, useState, type ChangeEvent, type DragEvent } from "react";
+import { useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import {
   ArrowRight,
   Check,
@@ -685,6 +685,7 @@ function ReCodeX() {
   const [modernCode, setModernCode] = useState("");
   const [riskReportRaw, setRiskReportRaw] = useState("");
   const [reportTab, setReportTab] = useState<"dashboard" | "document">("dashboard");
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const legacyCode = useMemo(() => {
     if (tab === "paste") return pasted;
@@ -733,6 +734,10 @@ function ReCodeX() {
       }
     };
     reader.readAsText(selectedFile);
+  };
+
+  const openFilePicker = () => {
+    fileInputRef.current?.click();
   };
 
   const onDrop = (e: DragEvent<HTMLDivElement>) => {
@@ -917,7 +922,7 @@ Overall, the migration does not alter core business logic but introduces a mediu
         </header>
 
         {/* Language selection */}
-        <div className="mx-auto mt-12 flex w-full max-w-2xl flex-col items-center gap-3 sm:flex-row sm:justify-center fade-up">
+        <div className="mx-auto mt-12 cursor-pointer flex w-full max-w-2xl flex-col items-center gap-3 sm:flex-row sm:justify-center fade-up">
           <Select label="Source Language" value={source} onChange={setSource} options={LANGS} />
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full glass-input text-muted-foreground">
             <ArrowRight size={16} />
@@ -940,7 +945,7 @@ Overall, the migration does not alter core business logic but introduces a mediu
                   <button
                     key={t.id}
                     onClick={() => setTab(t.id as "upload" | "paste")}
-                    className={`relative flex items-center gap-2 rounded-lg px-4 py-2 text-sm transition-colors ${
+                    className={`relative cursor-pointer flex items-center gap-2 rounded-lg px-4 py-2 text-sm transition-colors ${
                       active
                         ? "bg-surface-2 text-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -970,7 +975,16 @@ Overall, the migration does not alter core business logic but introduces a mediu
                   }}
                   onDragLeave={() => setDragOver(false)}
                   onDrop={onDrop}
-                  className={`relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center transition-all ${
+                  onClick={openFilePicker}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openFilePicker();
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  className={`relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 text-center cursor-pointer transition-all ${
                     dragOver
                       ? "border-electric bg-electric/5"
                       : "border-white/10 bg-black/20"
@@ -981,14 +995,15 @@ Overall, the migration does not alter core business logic but introduces a mediu
                   </div>
                   <p className="text-sm font-medium">
                     Drop your {source} file here or{" "}
-                    <label className="cursor-pointer text-[color:var(--electric)] underline-offset-4 hover:underline">
+                    <span className="text-[color:var(--electric)] underline-offset-4 hover:underline">
                       browse
-                      <input
-                        type="file"
-                        className="sr-only"
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => handleFiles(e.target.files)}
-                      />
-                    </label>
+                    </span>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      className="sr-only"
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => handleFiles(e.target.files)}
+                    />
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Supports .java, .py, .js, .ts, .cs, .go, .rs — up to 10 MB
@@ -1008,7 +1023,10 @@ Overall, the migration does not alter core business logic but introduces a mediu
                         </div>
                       </div>
                       <button
-                        onClick={() => setFile(null)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setFile(null);
+                        }}
                         className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                         aria-label="Remove file"
                       >
@@ -1036,7 +1054,7 @@ Overall, the migration does not alter core business logic but introduces a mediu
             <button
               onClick={modernize}
               disabled={status === "running"}
-              className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-transform grad-primary hover:-translate-y-0.5 disabled:opacity-90 ${
+              className={`group cursor-pointer relative inline-flex items-center gap-2 overflow-hidden rounded-full px-8 py-3.5 text-sm font-semibold text-white transition-transform grad-primary hover:-translate-y-0.5 disabled:opacity-90 ${
                 status === "running" ? "pulse-glow" : "glow-ruby"
               }`}
             >
