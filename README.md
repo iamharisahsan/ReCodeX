@@ -18,8 +18,8 @@ Instead of a simple chatbot, **ReCodeX** provides a complete engineering dashboa
 
 *   **Side-by-Side Modernization:** Upload a legacy source file and view the original code side-by-side with clean, refactored, modern, and test-covered code.
 *   **Automated Documentation:** Deep semantic understanding of code logic to document exactly what the legacy components do.
-*   **Risk & Security Audits:** Generates an attached **Risk Report** highlighting structural changes, security optimizations, and cloud-readiness metrics[cite: 1].
-*   **Developer Pipeline Integration:** Built with extensibility to run seamlessly inside automated workflows or CI/CD pipelines[cite: 1].
+*   **Risk & Security Audits:** Generates an attached **Risk Report** highlighting structural changes, security optimizations, and cloud-readiness metrics.
+*   **Developer Pipeline Integration:** Built with extensibility to run seamlessly inside automated workflows or CI/CD pipelines.
 
 ---
 
@@ -28,14 +28,14 @@ Instead of a simple chatbot, **ReCodeX** provides a complete engineering dashboa
 To satisfy enterprise code processing demands, **ReCodeX** relies entirely on high-performance cloud infrastructure backed by AMD hardware:
 
 ### ⚡ The "AMD Advantage"
-> We chose the **AMD Developer Cloud** because it provided the necessary high-memory headroom and dedicated processing power to handle heavy, parallelized code scanning. Combined with the **Fireworks AI API**, our architecture achieves sub-second latency while processing complex, long-context code syntax structures[cite: 1].
+> We chose the **AMD Developer Cloud** because it provided the necessary high-memory headroom and dedicated processing power to handle heavy, parallelized code scanning. Combined with the **Fireworks AI API**, our architecture achieves sub-second latency while processing complex, long-context code syntax structures.
 
 | Component | Technical Implementation |
 | :--- | :--- |
-| **Inference Engine** | Core LLM orchestration routed via **Fireworks AI API** utilizing high-performance AMD hardware endpoints[cite: 1]. |
-| **LLM Core** | Powered by Google DeepMind's open-source **Gemma** models, optimized for deep semantic understanding of complex code bases[cite: 1]. |
-| **Compute Layer** | Hosted on the **AMD Developer Cloud** utilizing powerful cloud-based **AMD GPUs** to manage parallelized analytics and pipeline tasks[cite: 1]. |
-| **Containerization** | Fully containerized architecture using **Docker** to ensure standard environment reproducibility and effortless deployment[cite: 1]. |
+| **Inference Engine** | Core LLM orchestration routed via **Fireworks AI API** utilizing high-performance AMD hardware endpoints. |
+| **LLM Core** | Powered by Google DeepMind's open-source **Gemma** models, optimized for deep semantic understanding of complex code bases. |
+| **Compute Layer** | Hosted on the **AMD Developer Cloud** utilizing powerful cloud-based **AMD GPUs** to manage parallelized analytics and pipeline tasks. |
+| **Containerization** | Fully containerized architecture using **Docker** to ensure standard environment reproducibility and effortless deployment. |
 
 ---
 
@@ -45,20 +45,19 @@ This project is fully containerized to ensure uniform performance during evaluat
 
 ### Prerequisites
 *   Docker installed locally or on your cloud instance.
-*   Environment variables set up in an `.env` file (see `example.env` for reference) containing your Fireworks AI and AMD Developer Cloud credentials[cite: 1].
+*   Environment variables set up in an `.env` file (see `example.env` for reference) containing your Fireworks AI and AMD Developer Cloud credentials.
 
 ### Building and Running the Container
 
 1. **Clone the Repository:**
    ```bash
-   git clone [https://github.com/iamharisahsan/ReCodeX.git](https://github.com/iamharisahsan/ReCodeX.git)
+   git clone https://github.com/iamharisahsan/ReCodeX.git
    cd ReCodeX
     ```
 
 2. **Configure Environment Variables:**
     ```bash
     cp example.env .env
-    # Edit .env with your specific API tokens and configurations
     ```
 
 3. **Build the Docker Image:**
