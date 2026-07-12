@@ -528,6 +528,28 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
   });
 }
 
+function stripMarkdownFormatting(text: string) {
+  return text
+    .replace(/```[\s\S]*?```/g, (match) => match.replace(/```[a-zA-Z0-9_-]*\n?/g, "").replace(/```/g, ""))
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^>\s?/gm, "")
+    .replace(/^(?:\s*[-*_]\s*){3,}$/gm, "")
+    .replace(/^\s*[\-*+]\s+/gm, "• ")
+    .replace(/^\s*\d+\.\s+/gm, "")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/__(.*?)__/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/_(.*?)_/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+    .replace(/^\s*\|\s*/gm, "")
+    .replace(/\s*\|\s*$/gm, "")
+    .replace(/\|/g, "  ")
+    .replace(/\s+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 function SimpleMarkdownRenderer({ content }: { content: string }) {
   const lines = content.split("\n");
   const blocks: React.ReactNode[] = [];
